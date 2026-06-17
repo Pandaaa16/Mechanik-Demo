@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Jano SP. z o.o. - Mechanik Samochodowy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://picsum.photos/id/1071/1200/600') center/cover;
+        }
+        .star {
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- Header / Hero -->
+    <header class="hero-bg text-white">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                <!-- Logo / Nazwa -->
+                <div class="flex items-center gap-4">
+                    <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center text-4xl shadow-xl">
+                        🚗
+                    </div>
+                    <div>
+                        <h1 class="text-4xl font-bold">Auto Jano SP. z o.o.</h1>
+                        <div class="flex items-center gap-2 mt-2">
+                            <span class="text-3xl font-semibold">4,6</span>
+                            <div class="flex text-yellow-400 text-2xl">
+                                ★★★★☆
+                            </div>
+                            <span class="text-lg">(475 opinii)</span>
+                        </div>
+                        <p class="text-xl mt-1">Mechanik samochodowy</p>
+                    </div>
+                </div>
+
+                <!-- Przyciski -->
+                <div class="flex flex-wrap gap-3 ml-auto">
+                    <button onclick="alert('Trasa wyznaczona w Google Maps! (demo)')"
+                            class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-xl font-medium flex items-center gap-2">
+                        <i class="fas fa-directions"></i>
+                        Wyznacz trasę
+                    </button>
+                    <button onclick="alert('Zapisano w ulubionych! (demo)')"
+                            class="bg-white text-gray-800 hover:bg-gray-100 px-6 py-3 rounded-xl font-medium flex items-center gap-2">
+                        <i class="fas fa-bookmark"></i>
+                        Zapisz
+                    </button>
+                    <button onclick="window.location.href='tel:795125487'"
+                            class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-xl font-medium flex items-center gap-2">
+                        <i class="fas fa-phone"></i>
+                        Zadzwoń
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex overflow-x-auto">
+                <a href="#" onclick="switchTab(0)" class="tab-link active px-8 py-4 font-medium border-b-4 border-blue-600 text-blue-600">Przegląd</a>
+                <a href="#" onclick="switchTab(1)" class="tab-link px-8 py-4 font-medium text-gray-600 hover:text-gray-800">Opinie</a>
+                <a href="#" onclick="switchTab(2)" class="tab-link px-8 py-4 font-medium text-gray-600 hover:text-gray-800">Informacje</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Główna kolumna -->
+        <div class="lg:col-span-2 space-y-10">
+
+            <!-- Zdjęcia -->
+            <section>
+                <h2 class="text-2xl font-semibold mb-4 flex items-center gap-3">
+                    <i class="fas fa-camera"></i> Zdjęcia i filmy
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <img src="https://picsum.photos/id/1071/400/300" class="rounded-2xl shadow-md hover:scale-105 transition" alt="Warsztat">
+                    <img src="https://picsum.photos/id/201/400/300" class="rounded-2xl shadow-md hover:scale-105 transition" alt="Warsztat">
+                    <img src="https://picsum.photos/id/870/400/300" class="rounded-2xl shadow-md hover:scale-105 transition" alt="Warsztat">
+                    <div class="bg-gray-100 rounded-2xl flex items-center justify-center text-center p-6 border-2 border-dashed">
+                        <div>
+                            <i class="fas fa-plus text-4xl text-gray-400"></i>
+                            <p class="mt-2 text-sm text-gray-500">Dodaj zdjęcia</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Podsumowanie -->
+            <section class="bg-white p-6 rounded-3xl shadow">
+                <h2 class="text-2xl font-semibold mb-4">O nas</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Profesjonalny warsztat samochodowy w Nowym Sączu. Specjalizujemy się w diagnostyce, naprawach mechanicznych, 
+                    wymianie olejów, przeglądach oraz ustawianiu geometrii kół. 
+                    Wieloletnie doświadczenie i setki zadowolonych klientów.
+                </p>
+            </section>
+
+            <!-- Opinie (fragment) -->
+            <section id="opinie-section">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold">Opinie klientów</h2>
+                    <span class="text-sm text-gray-500">475 opinii • Opinie nie są weryfikowane</span>
+                </div>
+
+                <!-- Przykładowa opinia 1 -->
+                <div class="bg-white p-6 rounded-3xl shadow mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-xl">👩</div>
+                        <div>
+                            <p class="font-semibold">Anetka</p>
+                            <p class="text-sm text-gray-500">Lokalny przewodnik • 5 miesięcy temu</p>
+                        </div>
+                        <div class="ml-auto text-yellow-400">★★★★★</div>
+                    </div>
+                    <p class="mt-4 text-gray-700">
+                        Mój samochód wydawał niepokojące dźwięki po odpaleniu. Panowie od ręki zdiagnozowali usterkę, 
+                        naprawili w niecałe 2 dni i zapłaciłam dużo mniej niż się spodziewałam.
+                    </p>
+                    <div class="mt-4 text-blue-600 text-sm font-medium">
+                        Odpowiedź właściciela: Dziękujemy i cieszymy się, że mogliśmy pomóc!
+                    </div>
+                </div>
+
+                <!-- Przykładowa opinia 2 -->
+                <div class="bg-white p-6 rounded-3xl shadow mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-xl">🚗</div>
+                        <div>
+                            <p class="font-semibold">Samochody U Pawlusa</p>
+                            <p class="text-sm text-gray-500">5 miesięcy temu</p>
+                        </div>
+                        <div class="ml-auto text-yellow-400">★★★★★</div>
+                    </div>
+                    <p class="mt-4 text-gray-700">
+                        Robimy tu regularnie przeglądy i naprawy aut przed sprzedażą. Najlepszy mechanik w Nowym Sączu.
+                    </p>
+                </div>
+
+                <button onclick="alert('Otwarto wszystkie opinie w Google (demo)')" 
+                        class="w-full py-4 border border-gray-300 rounded-2xl font-medium hover:bg-gray-50">
+                    Zobacz wszystkie 475 opinii →
+                </button>
+            </section>
+        </div>
+
+        <!-- Prawa kolumna - Informacje -->
+        <div class="space-y-6">
+            <!-- Godziny otwarcia -->
+            <div class="bg-white p-6 rounded-3xl shadow">
+                <div class="flex items-center gap-2 text-green-600 font-medium mb-4">
+                    <i class="fas fa-clock"></i>
+                    Otwarte · Zamknięcie: 19:00
+                </div>
+                <div class="text-sm space-y-2">
+                    <div class="flex justify-between"><span class="font-medium">Poniedziałek</span><span>8:00–19:00</span></div>
+                    <div class="flex justify-between"><span class="font-medium">Wtorek</span><span>8:00–19:00</span></div>
+                    <div class="flex justify-between"><span class="font-medium">Środa</span><span class="text-blue-600 font-bold">8:00–19:00</span></div>
+                    <div class="flex justify-between"><span class="font-medium">Czwartek</span><span>8:00–19:00</span></div>
+                    <div class="flex justify-between"><span class="font-medium">Piątek</span><span>8:00–19:00</span></div>
+                    <div class="flex justify-between"><span class="font-medium">Sobota</span><span>8:00–14:00</span></div>
+                </div>
+            </div>
+
+            <!-- Kontakt -->
+            <div class="bg-white p-6 rounded-3xl shadow">
+                <h3 class="font-semibold mb-4">Kontakt</h3>
+                <div class="space-y-4">
+                    <a href="tel:795125487" class="flex items-center gap-4 hover:bg-gray-50 p-3 -m-3 rounded-2xl transition">
+                        <i class="fas fa-phone text-2xl text-gray-600"></i>
+                        <div>
+                            <p class="font-medium">795 125 487</p>
+                            <p class="text-sm text-gray-500">Zadzwoń</p>
+                        </div>
+                    </a>
+                    
+                    <div class="flex items-center gap-4 p-3 -m-3">
+                        <i class="fas fa-map-marker-alt text-2xl text-gray-600"></i>
+                        <div>
+                            <p class="font-medium">Towarowa 1</p>
+                            <p class="text-sm text-gray-500">33-300 Nowy Sącz</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 p-3 -m-3">
+                        <i class="fas fa-map text-2xl text-gray-600"></i>
+                        <div>
+                            <p class="font-medium">HMH7+5C Nowy Sącz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa placeholder -->
+            <div class="bg-gray-200 h-64 rounded-3xl flex items-center justify-center shadow overflow-hidden">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2569.999!2d20.634!3d49.599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4715c5a5b5a5b5a5%3A0x1234567890abcdef!2sTowarowa+1%2C+Nowy+S%C4%85cz!5e0!3m2!1spl!2spl!4v1234567890" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div class="text-center text-sm text-gray-500">
+                Auto Jano SP. z o.o. © 2026
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(n) {
+            document.querySelectorAll('.tab-link').forEach((tab, i) => {
+                if (i === n) {
+                    tab.classList.add('active', 'border-b-4', 'border-blue-600', 'text-blue-600');
+                } else {
+                    tab.classList.remove('active', 'border-b-4', 'border-blue-600', 'text-blue-600');
+                }
+            });
+            
+            if (n === 1) {
+                document.getElementById('opinie-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Tailwind script already included
+    </script>
+</body>
+</html>
